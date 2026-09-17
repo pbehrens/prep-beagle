@@ -25,16 +25,16 @@
   <!-- ── Privacy Policy Content ── -->
   <main class="policy-content">
     <h1>Privacy Policy</h1>
-    <p class="updated">Effective July 24, 2026 · Last updated August 2, 2026</p>
+    <p class="updated">Effective September 16, 2026 · Last updated September 16, 2026</p>
 
     <!--
       DEVELOPER NOTE:
-      Source draft lives in the game repo at planning/store/privacy-policy.md —
+      Source draft lives in the game repo at planning/store/privacy-policy.md;
       keep the two in sync. Update this page (and the date above) before shipping
       any version that changes:
         - Ad networks or ad formats (currently AdMob interstitials + rewarded)
         - Any new SDK (analytics, crash reporting, cloud saves, multiplayer)
-        - The IAP catalog (currently a single one-time "Remove ads")
+        - Purchases (new Remove ads purchases are currently unavailable)
         - Target audience / content rating
     -->
 
@@ -45,40 +45,81 @@
       their goals, and press Start to watch the run play out.
     </p>
     <p>
-      <strong>The short version:</strong> the Game itself collects nothing. It shows an
-      occasional ad, and the ad system (Google AdMob) collects device identifiers to
-      serve those ads. Buying "Remove ads" (a one-time purchase) ends both the ads and
-      the ad data collection. Everything else — your progress, your settings — stays on
-      your device.
+      <strong>The short version:</strong> the Game keeps your progress and settings on
+      your device, where Android may include them in your device backup. Optional
+      gameplay analytics are off by default; you can turn them on in the pause menu and
+      turn them off again at any time. Forced interstitial ads appear only after a win;
+      an optional rewarded video may appear when you request a second or later hint.
+      New "Remove ads" purchases are temporarily unavailable. If you already own it,
+      restoring the purchase stops future ad requests while the purchase remains valid.
     </p>
 
     <h2>1. Information the Game Collects</h2>
     <p>
-      None. The Game has no accounts, no sign-up, no analytics, no crash reporting, and
-      no tracking of what you play or how you play it. There is no server of ours that
-      receives anything from your device.
+      The Game has no accounts or sign-up and does not ask for your name, email
+      address, or phone number. It does not include a crash-reporting SDK.
+    </p>
+    <p>
+      If you opt in, the Game collects the <strong>optional usage statistics</strong>
+      described in Section 2 below.
     </p>
     <p>
       Your puzzle progress (levels completed, best results, settings such as sound and
       reduced motion, and the ads-removed flag) is saved only in the Game's private
-      storage on your device and is never transmitted anywhere.
+      storage on your device and is not sent to the developer. Android may include
+      these files in your encrypted device backup and restore them later, depending on
+      your Google backup settings.
     </p>
 
-    <h2>2. Advertising (Google AdMob)</h2>
+    <h2>2. Optional Analytics (Google Firebase Analytics)</h2>
+    <p>
+      If you enable "Share usage analytics," the Game sends
+      <strong>gameplay events</strong> to Google Firebase Analytics: level started,
+      won, or failed (with the level identifier, try count, failure reason, and time
+      spent), hints used, ads actually shown, and daily-puzzle plays.
+    </p>
+    <p>
+      Firebase supplies its own app-instance identifier; automatic app and session
+      events such as first open; device model, operating-system and app-version facts;
+      and approximate location derived from your IP address. While Analytics is
+      enabled, Firebase may also automatically record Google Play purchase details
+      associated with an existing Remove ads transaction, including product ID/name,
+      price/value, currency, and quantity. SoilBoi does not log a second
+      custom purchase event, set a user ID, or send your name, email, account
+      information, precise location, puzzle build/share codes, or advertising ID to Analytics.
+      Analytics advertising-ID collection and ad-personalization signals are disabled.
+    </p>
+    <p>
+      On a new install, Analytics collection starts disabled. It begins only after you
+      turn on "Share usage analytics" in the pause menu, and that choice persists
+      across launches. Turning the switch off stops future Analytics collection
+      immediately. This switch grants analytics storage only; it does not grant ad
+      storage, ad user data, or ad personalization. The Game remains playable offline
+      and without analytics.
+    </p>
+    <p>
+      Google processes this data on our behalf as the operator of Google Analytics;
+      Google's privacy policy is at
+      <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">policies.google.com/privacy</a>.
+      We use the resulting aggregate reports to understand where players get stuck.
+    </p>
+
+    <h2>3. Advertising (Google AdMob)</h2>
     <p>
       The Game shows ads through <strong>Google AdMob</strong> in two places:
     </p>
     <ul>
-      <li>An occasional interstitial ad between levels.</li>
+      <li>An occasional interstitial ad when you tap Next after a win, never during
+        a puzzle or after a failed run.</li>
       <li>An optional rewarded video, which you can choose to watch to unlock an
         extra hint. Rewarded ads only play when you tap to request one.</li>
     </ul>
     <p>
-      When an ad is requested, Google's SDK may collect and use device information to
-      serve and measure ads: your device's advertising ID, IP address, device and
-      network details, coarse location derived from the IP address, and
-      ad-interaction data (such as which ads were shown and tapped). This data goes to
-      Google, not to us — we never see it, store it, or have access to it.
+      When an ad is requested, Google's SDK may collect and share the advertising ID
+      and app-set/account identifiers; IP address and coarse location derived from it;
+      product interactions such as app launches, taps and video views; and diagnostics
+      such as launch time, hangs and energy use. Google uses these for advertising,
+      analytics, and fraud prevention. We do not receive the raw device data.
     </p>
     <p>
       How Google uses data from apps that use its services is described at
@@ -91,93 +132,108 @@
       rating of PG.
     </p>
 
-    <h2>3. Your Ad Choices and Consent</h2>
+    <h2>4. Your Ad Choices and Consent</h2>
     <p>
-      Where required by law (for example in the EEA and UK), a consent form is shown
-      before any ad is requested, and you can decline personalized ads. If you decline,
-      ads still appear but are non-personalized.
+      Analytics and advertising have separate controls. Where required by law (for
+      example in the EEA and UK), a consent form is shown before any ad is requested,
+      and you can decline personalized ads. Ad requests depend on the consent status
+      reported by Google's consent platform. That advertising choice does not turn
+      on optional gameplay analytics.
+    </p>
+    <p>
+      When Google's consent platform reports that privacy options are required for
+      your region, pause the Game and tap <strong>Privacy choices</strong> to review or
+      change your advertising choice. The control appears only when Google requires it.
     </p>
     <p>
       You can also limit ad tracking system-wide on Android: Settings → Google → Ads
       lets you delete or reset your advertising ID and opt out of ad personalization.
     </p>
     <p>
-      Finally, the "Remove ads" purchase (see below) turns ads off entirely. Once ads
-      are off, the Game makes no ad requests, and AdMob's data collection within this
-      Game stops.
+      An existing "Remove ads" purchase stops future ads and AdMob requests while
+      the purchase remains valid. Cached ads are discarded when ownership is
+      detected. This does not change your separate gameplay analytics setting.
     </p>
 
-    <h2>4. Purchases (Google Play Billing)</h2>
+    <h2>5. Existing Purchases (Google Play Billing)</h2>
     <p>
-      The Game offers a single optional purchase: <strong>"Remove ads"</strong>, a
-      one-time purchase that permanently disables all ads. The transaction is processed
-      entirely by <strong>Google Play</strong>. We never receive or store your payment
-      card number, billing address, or any other financial details — those stay within
-      Google's payment system, covered by
+      New <strong>"Remove ads"</strong> purchases are temporarily unavailable in this
+      release. <strong>Google Play</strong> can still report an existing purchase so
+      the Game can restore it. We do not receive your payment card number or billing
+      address. Those remain with Google Play, covered by
       <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google's Privacy Policy</a>.
     </p>
     <p>
       On your device, the Game stores only a local "ads removed" flag. The purchase is
-      tied to your Google account, so it survives reinstalls — use "Restore purchases"
-      in the Game to bring it back on a new device.
+      tied to your Google account, so Google Play can restore it after a reinstall.
+      Use "Restore purchases" in the Game. A refund or revocation ends the entitlement.
+      Optional Analytics may receive the purchase-event details described in Section 2.
     </p>
 
-    <h2>5. Information We Do Not Collect</h2>
-    <p>To be explicit about what the Game is <strong>not</strong> doing:</p>
+    <h2>6. Information We Do Not Collect</h2>
     <ul>
-      <li><strong>No account, no personal details.</strong> No name, email address,
-        phone number, or profile of any kind.</li>
+      <li>The Game does not ask you to create an account or provide your name, email
+        address, or phone number.</li>
       <li><strong>No location permission.</strong> The Game never requests GPS or
-        location access. (AdMob may derive coarse location from your IP address, as
-        described in Section 2.)</li>
-      <li><strong>No camera, microphone, contacts, or file access.</strong></li>
-      <li><strong>No analytics or crash-reporting SDKs.</strong></li>
-      <li><strong>No data sharing with third parties</strong> other than the ad
-        requests to Google described above.</li>
+        location access. AdMob and optional Analytics may derive approximate location
+        from your IP address, as described above.</li>
+      <li>The Game does not request access to your camera, microphone, contacts,
+        or files outside its private storage.</li>
+      <li><strong>No crash-reporting SDK.</strong> The optional Firebase Analytics SDK
+        is limited as described in Section 2.</li>
     </ul>
 
-    <h2 id="data-deletion">6. Data Retention and Deletion</h2>
+    <h2 id="data-deletion">7. Data Retention and Deletion</h2>
     <p>
       <strong>Local save data</strong> stays on your device for as long as the Game is
-      installed. Uninstalling the Game deletes it. We keep no copy — there is nothing
-      for us to delete on any server.
+      installed. Android may restore it from an encrypted device backup after a
+      reinstall or on a replacement device. You can clear it through Android Settings.
+      We keep no copy of this save data on our server.
+    </p>
+    <p>
+      <strong>Analytics user-level and event-level data</strong> (Section 2) has a
+      two-month retention setting, without resetting that period when new activity
+      arrives. Google removes expired records through its scheduled deletion process. Aggregate
+      standard reports may remain without an app-instance-level record. Turning
+      Analytics off stops future collection but does not erase events already received;
+      those age out under the retention setting. Because the Game has no account and
+      sends no contact information, we cannot reliably locate a particular person's
+      pseudonymous app-instance events from an email request.
     </p>
     <p>
       <strong>Ad data</strong> collected by Google AdMob is held by Google under its
       own retention policies. To exercise rights over that data (access, deletion),
-      use Google's tools at
+      review Google's privacy controls at
       <a href="https://myadcenter.google.com" target="_blank" rel="noopener noreferrer">myadcenter.google.com</a>
-      or reset/delete your advertising ID in Android settings. If you contact us with a
-      deletion request, we will point you to the right Google channel, since we hold no
-      data ourselves.
+      and the privacy-policy links in Section 3. Resetting or deleting your advertising
+      ID in Android settings is separate from requesting deletion of data already
+      held by Google. We do not hold Google's raw AdMob records. You can contact us
+      for help finding the relevant Google privacy controls.
     </p>
 
-    <h2>7. Children's Privacy</h2>
+    <h2>8. Children's Privacy</h2>
     <p>
       The Game's target audience on Google Play is ages 13 and up, and it is not
-      directed at children. Ads are capped at a PG content rating. We do not knowingly
-      collect personal information from anyone, including children. If you are a parent
-      or guardian with a concern, contact us at
+      directed at children under 13. Ads are capped at a PG content rating. If you are
+      a parent or guardian with a concern, contact us at
       <a href="mailto:apps@thegroovesalad.com">apps@thegroovesalad.com</a>.
     </p>
 
-    <h2>8. Security</h2>
+    <h2>9. Security</h2>
     <p>
-      Because the Game collects nothing and sends nothing to us, the main copy of your
-      data is the save file on your own device, protected by Android's per-app storage
-      sandbox. Ad and billing traffic to Google is encrypted in transit by Google's
-      SDKs.
+      The main copy of your data is the save file on your own device, protected by
+      Android's per-app storage sandbox. Analytics events, ad traffic, and billing
+      traffic to Google are all encrypted in transit.
     </p>
 
-    <h2>9. Changes to This Policy</h2>
+    <h2>10. Changes to This Policy</h2>
     <p>
-      If a future version of the Game changes any of the above — a new ad format, a new
-      SDK, cloud saves, anything — this policy will be updated first and the "Last
-      updated" date revised. Significant changes will be noted in the Game's store
-      listing.
+      We update this policy before releasing a version that changes these practices
+      and revise the "Last updated" date. Significant changes will be noted in the
+      Game's store listing.
     </p>
 
-    <h2>10. Contact</h2>
+    <h2>11. Contact</h2>
     <p>
       Questions or requests about this policy or your data:
     </p>
